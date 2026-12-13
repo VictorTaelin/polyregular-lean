@@ -72,6 +72,17 @@ Thus the part worth auditing is the passage from the usual model to these
 hypotheses. The result concerns finite strings, not equivalence at
 higher-order types or arbitrary polynomial-time programs.
 
+## A worked instance: squaring
+
+[Squaring.lean](Squaring.lean) checks that the hypotheses are not vacuous.
+Squaring, `w ↦ w^|w|`, is the standard polyregular function that is not
+regular. Over `Bool` it is an `Interpretation` of dimension 2 with two tags,
+and [`Squaring.squaring_short_witness`](Squaring.lean) applies the main
+theorem to it. Output position `x·n+y+1` is the slot (copy `x`, letter `y`).
+The reader keeps 21 bits about the marks it has seen and is proved correct
+for every splitting into blocks. This covers one function, not the general
+translation above.
+
 ## How the proof works
 
 1. **Bound the shape of a counterexample.** [Cover.lean](Cover.lean)
