@@ -38,6 +38,20 @@ words up to H, including the empty word. The older result in
 [Equivalence.lean](Equivalence.lean) assumes a quadratic bound; it is not
 the main theorem.
 
+## A shorter test for aligned interpretations
+
+Suppose both interpretations have dimension `d` and, for every splitting
+of the input, assign each slot the same rank or both leave it inactive.
+The letters may differ. If the pair of readers has a joint profile of
+size `m` on unmarked words, [`Aligned.correct`](Aligned.lean) proves that
+comparing outputs through length `(d + 1) * m - 1` suffices.
+
+[JointProfile.lean](JointProfile.lean) checks smaller profiles from a
+list of representatives. [RankSimulation.lean](RankSimulation.lean)
+gives a sufficient condition for alignment in terms of reader transitions.
+[AlignedExample.lean](AlignedExample.lean) checks all 63 binary words
+through length five and gives a pair that first differs at that length.
+
 ## Where the literature enters
 
 [Bojańczyk, Kiefer and Lhote, Theorem 7 (2019)](https://arxiv.org/pdf/1905.13190#page=6)
